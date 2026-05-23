@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати ресторан</title>
+</head>
+<body>
+
+<h1>Додати ресторан</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Додати</button>
+
+</form>
+
+<a href="/">До списку ресторанів</a>
+
+</body>
+</html>

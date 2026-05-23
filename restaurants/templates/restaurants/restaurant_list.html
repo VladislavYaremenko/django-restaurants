@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Ресторани</title>
+</head>
+<body>
+
+<h1>Список ресторанів</h1>
+<form method="get">
+    <input type="text" name="q" placeholder="Пошук по спеціалізації">
+    <button type="submit">Пошук</button>
+</form>
+<a href="/add/">Додати ресторан</a>
+
+<hr>
+
+{% for restaurant in restaurants %}
+
+    <h2>{{ restaurant.name }}</h2>
+
+    <p>
+        <strong>Спеціалізація:</strong>
+        {{ restaurant.specialization }}
+    </p>
+
+    <p>
+        <strong>Адреса:</strong>
+        {{ restaurant.address }}
+    </p>
+
+    <p>
+        <strong>Сайт:</strong>
+        <a href="{{ restaurant.website }}">
+            {{ restaurant.website }}
+        </a>
+    </p>
+
+    <p>
+        <strong>Телефон:</strong>
+        {{ restaurant.phone }}
+    </p>
+    <a href="/delete/{{ restaurant.id }}/">Видалити</a>
+    <a href="/edit/{{ restaurant.id }}/">Редагувати</a>
+    <hr>
+    
+{% empty %}
+
+    <p>Ресторанів немає.</p>
+
+{% endfor %}
+
+</body>
+</html>
