@@ -1,27 +1,95 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
     <meta charset="UTF-8">
-    <title>Ресторани</title>
+    <title>Ресторани міста</title>
+
+    <link rel="stylesheet"
+          href="{% static 'restaurants/style.css' %}">
 </head>
+
 <body>
 
 <h1>Список ресторанів</h1>
-<form method="get">
-    <input type="text" name="q" placeholder="Пошук по спеціалізації">
-    <button type="submit">Пошук</button>
+
+<div class="navigation">
+
+    <a href="/add/">
+        Додати ресторан
+    </a>
+
+    <br><br>
+
+    <a href="/add-specialization/">
+        Додати спеціалізацію
+    </a>
+
+    <br><br>
+
+    <a href="/add-image/">
+        Додати фото
+    </a>
+
+    <br><br>
+
+    <a href="/add-review/">
+        Додати відгук
+    </a>
+
+</div>
+
+<hr>
+
+<form method="get" class="search-form">
+
+    <input
+        type="text"
+        name="q"
+        placeholder="Пошук по спеціалізації"
+    >
+
+    <button type="submit">
+        Пошук
+    </button>
+
 </form>
-<a href="/add/">Додати ресторан</a>
 
 <hr>
 
 {% for restaurant in restaurants %}
 
+<div class="restaurant-card">
+
     <h2>{{ restaurant.name }}</h2>
 
+    {% for image in restaurant.images.all %}
+
+        <img
+            src="{{ image.image.url }}"
+            class="restaurant-image"
+        >
+
+    {% endfor %}
+
     <p>
-        <strong>Спеціалізація:</strong>
-        {{ restaurant.specialization }}
+        <strong>Спеціалізації:</strong>
+
+        {% for spec in restaurant.specializations.all %}
+
+            {{ spec.name }}
+
+            {% if not forloop.last %}
+                ,
+            {% endif %}
+
+        {% empty %}
+
+            Немає спеціалізацій
+
+        {% endfor %}
     </p>
 
     <p>
@@ -31,6 +99,7 @@
 
     <p>
         <strong>Сайт:</strong>
+
         <a href="{{ restaurant.website }}">
             {{ restaurant.website }}
         </a>
@@ -40,13 +109,54 @@
         <strong>Телефон:</strong>
         {{ restaurant.phone }}
     </p>
-    <a href="/delete/{{ restaurant.id }}/">Видалити</a>
-    <a href="/edit/{{ restaurant.id }}/">Редагувати</a>
-    <hr>
-    
+
+    <a href="/delete/{{ restaurant.id }}/">
+        Видалити
+    </a>
+
+    |
+
+    <a href="/edit/{{ restaurant.id }}/">
+        Редагувати
+    </a>
+
+    <div class="reviews">
+
+        <h3>
+            Відгуки до ресторану "{{ restaurant.name }}"
+        </h3>
+
+        {% for review in restaurant.reviews.all %}
+
+            <div class="review">
+
+                <strong>
+                    {{ review.author }}
+                </strong>
+
+                <br>
+
+                {{ review.text }}
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                Відгуків немає
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
 {% empty %}
 
-    <p>Ресторанів немає.</p>
+<p>
+    Ресторанів немає.
+</p>
 
 {% endfor %}
 

@@ -1,8 +1,17 @@
 from django.shortcuts import render, redirect
-from .forms import RestaurantForm
-from .models import Restaurant
 from django.shortcuts import get_object_or_404
-
+from .models import (
+    Restaurant,
+    Specialization,
+    RestaurantImage,
+    Review
+)
+from .forms import (
+    RestaurantForm,
+    SpecializationForm,
+    RestaurantImageForm,
+    ReviewForm
+)
 def restaurant_list(request):
 
     restaurants = Restaurant.objects.all()
@@ -51,15 +60,87 @@ def edit_restaurant(request, pk):
         'form': form
     })
 def restaurant_list(request):
+
+    restaurants = Restaurant.objects.all()
+
     query = request.GET.get('q')
 
     if query:
-        restaurants = Restaurant.objects.filter(
-            specialization__icontains=query
-        )
-    else:
-        restaurants = Restaurant.objects.all()
 
-    return render(request, 'restaurants/restaurant_list.html', {
-        'restaurants': restaurants
-    })
+        restaurants = restaurants.filter(
+            specializations__name__icontains=query
+        ).distinct()
+
+    return render(
+        request,
+        'restaurants/restaurant_list.html',
+        {
+            'restaurants': restaurants
+        }
+    )
+def add_specialization(request):
+
+    if request.method == 'POST':
+
+        form = SpecializationForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('/')
+
+    else:
+
+        form = SpecializationForm()
+
+    return render(
+        request,
+        'restaurants/form.html',
+        {'form': form}
+    )
+def add_image(request):
+
+    if request.method == 'POST':
+
+        form = RestaurantImageForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('/')
+
+    else:
+
+        form = RestaurantImageForm()
+
+    return render(
+        request,
+        'restaurants/form.html',
+        {'form': form}
+    )
+def add_review(request):
+
+    if request.method == 'POST':
+
+        form = ReviewForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('/')
+
+    else:
+
+        form = ReviewForm()
+
+    return render(
+        request,
+        'restaurants/form.html',
+        {'form': form}
+    )
