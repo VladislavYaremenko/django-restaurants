@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.contrib.auth.models import User
 
 class Specialization(models.Model):
     name = models.CharField(max_length=100)
@@ -43,6 +43,7 @@ class RestaurantImage(models.Model):
 
 
 class Review(models.Model):
+
     restaurant = models.ForeignKey(
         Restaurant,
         on_delete=models.CASCADE,
@@ -53,6 +54,21 @@ class Review(models.Model):
 
     text = models.TextField()
 
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    is_approved = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    author = models.CharField(max_length=100)
+
+    text = models.TextField()
+    is_approved = models.BooleanField(default=False)
     created_at = models.DateTimeField(
         auto_now_add=True
     )

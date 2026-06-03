@@ -14,7 +14,38 @@
 <body>
 
 <h1>Список ресторанів</h1>
+{% if user.is_authenticated %}
 
+    <p>
+        Ви увійшли як:
+        <strong>{{ user.username }}</strong>
+    </p>
+
+    <form action="/logout/" method="post">
+
+    {% csrf_token %}
+
+    <button class="logout-btn" type="submit">
+        Вийти
+    </button>
+
+</form>
+
+{% else %}
+
+    <a href="/login/">
+        Увійти
+    </a>
+
+    |
+
+    <a href="/register/">
+        Реєстрація
+    </a>
+
+{% endif %}
+
+<hr>
 <div class="navigation">
 
     <a href="/add/">
@@ -128,6 +159,8 @@
 
         {% for review in restaurant.reviews.all %}
 
+                {% if review.is_approved %}
+
             <div class="review">
 
                 <strong>
@@ -139,7 +172,7 @@
                 {{ review.text }}
 
             </div>
-
+                {% endif %}
         {% empty %}
 
             <p>

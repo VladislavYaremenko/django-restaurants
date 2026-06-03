@@ -23,7 +23,18 @@ class RestaurantForm(forms.ModelForm):
 
 class ReviewForm(forms.ModelForm):
 
+    def __init__(self, *args, **kwargs):
+
+        user = kwargs.pop('user', None)
+
+        super().__init__(*args, **kwargs)
+
+        if user and user.is_authenticated:
+
+            self.fields.pop('author')
+
     class Meta:
+
         model = Review
 
         fields = [

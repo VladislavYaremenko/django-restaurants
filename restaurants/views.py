@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import get_object_or_404
+from django.contrib.auth.forms import UserCreationForm
 from .models import (
     Restaurant,
     Specialization,
@@ -12,6 +13,7 @@ from .forms import (
     RestaurantImageForm,
     ReviewForm
 )
+
 def restaurant_list(request):
 
     restaurants = Restaurant.objects.all()
@@ -127,20 +129,62 @@ def add_review(request):
 
     if request.method == 'POST':
 
-        form = ReviewForm(request.POST)
+        form = ReviewForm(
+            request.POST,
+            user=request.user
+        )
 
         if form.is_valid():
 
-            form.save()
+            review = form.save(commit=False)
+
+            if request.user.is_authenticated:
+
+                review.user = request.user
+
+                review.author = request.user.username
+
+                review.is_approved = True
+
+            else:
+
+                review.is_approved = False
+
+            review.save()
 
             return redirect('/')
 
     else:
 
-        form = ReviewForm()
+        form = ReviewForm(
+            user=request.user
+        )
 
     return render(
         request,
         'restaurants/form.html',
         {'form': form}
+    )
+def register(request):
+
+    if request.method == 'POST':
+
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('/login/')
+
+    else:
+
+        form = UserCreationForm()
+
+    return render(
+        request,
+        'restaurants/register.html',
+        {
+            'form': form
+        }
     )

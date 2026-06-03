@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація</title>
+
+    <link rel="stylesheet"
+          href="{% static 'restaurants/style.css' %}">
+</head>
+
+<body>
+
+<h1>Реєстрація</h1>
+
+<a href="/">
+    На головну
+</a>
+
+<hr>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Зареєструватися
+    </button>
+
+</form>
+
+</body>
+</html>
