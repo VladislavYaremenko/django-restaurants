@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Власники</title>
+</head>
+
+<body>
+
+<h1>Власники ресторанів</h1>
+
+<a href="/">
+    На головну
+</a>
+
+|
+
+<a href="/add-owner/">
+    Додати власника
+</a>
+
+<hr>
+
+{% for owner in owners %}
+
+    <h3>
+        {{ owner.first_name }}
+        {{ owner.last_name }}
+    </h3>
+
+    <p>
+        Телефон:
+        {{ owner.phone }}
+    </p>
+
+    <p>
+        Email:
+        {{ owner.email }}
+    </p>
+
+    <p>
+
+        <strong>
+            Ресторани:
+        </strong>
+
+        {% for restaurant in owner.restaurants.all %}
+
+            {{ restaurant.name }}
+
+            {% if not forloop.last %}
+                ,
+            {% endif %}
+
+        {% empty %}
+
+            Немає ресторанів
+
+        {% endfor %}
+
+    </p>
+
+    <hr>
+
+{% empty %}
+
+    <p>
+        Власників немає
+    </p>
+
+{% endfor %}
+
+</body>
+</html>

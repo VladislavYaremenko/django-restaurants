@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Співробітники</title>
+</head>
+
+<body>
+
+<h1>Співробітники ресторанів</h1>
+
+<a href="/">
+    На головну
+</a>
+
+|
+
+<a href="/add-employee/">
+    Додати співробітника
+</a>
+
+<hr>
+
+<form method="get">
+
+    <input
+        type="text"
+        name="restaurant"
+        placeholder="Назва ресторану"
+    >
+
+    <button type="submit">
+        Пошук
+    </button>
+
+</form>
+
+<hr>
+
+{% for employee in employees %}
+
+    <h3>
+
+        {{ employee.first_name }}
+
+        {{ employee.last_name }}
+
+    </h3>
+
+    <p>
+        Телефон:
+        {{ employee.phone }}
+    </p>
+
+    <p>
+        Email:
+        {{ employee.email }}
+    </p>
+
+    <p>
+        Ставка:
+        {{ employee.salary }}
+    </p>
+
+    <p>
+        Дата прийняття:
+        {{ employee.hire_date }}
+    </p>
+
+    <p>
+        Ресторан:
+        {{ employee.restaurant.name }}
+    </p>
+
+    <hr>
+
+{% empty %}
+
+    <p>
+        Співробітників немає
+    </p>
+
+{% endfor %}
+
+</body>
+</html>

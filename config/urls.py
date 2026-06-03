@@ -5,7 +5,10 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
     path('', include('restaurants.urls')),
+
+    path('', include('staff.urls')),
 ]
 
 urlpatterns += static(
